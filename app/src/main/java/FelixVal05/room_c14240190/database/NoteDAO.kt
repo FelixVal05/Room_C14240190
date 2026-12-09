@@ -1,0 +1,20 @@
+package FelixVal05.room_c14240190.database
+
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+
+interface NoteDAO {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun insert(not: Note)
+
+    @Query("UPDATE note SET judul=:isi_judul, deskripsi=:isi_deskripsi WHERE id=:isi_id")
+    fun update(isi_id: Int, isi_judul: String, isi_deskripsi: String)
+
+    @Delete
+    fun delete(note: Note)
+
+    @Query("SELECT * FROM note ORDER BY id asc")
+    fun selectAll() : MutableList<Note>
+}
