@@ -44,22 +44,22 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <ImageButton
+            <Button
                 android:id="@+id/btnEdit"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="Edit"
-                android:src="@android:drawable/ic_menu_edit">
-            </ImageButton>
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit"
+                android:textSize="12sp">
+            </Button>
 
-            <ImageButton
+            <Button
                 android:id="@+id/btnDelete"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:contentDescription="Hapus"
-                android:src="@android:drawable/ic_menu_delete">
-            </ImageButton>
+                android:text="Hapus"
+                android:textSize="12sp">
+            </Button>
 
         </LinearLayout>
 
