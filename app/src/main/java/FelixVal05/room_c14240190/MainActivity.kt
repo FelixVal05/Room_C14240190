@@ -57,6 +57,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvNotes.layoutManager = LinearLayoutManager(this)
         binding.rvNotes.adapter = adapterN
+
+        binding.etSearch
     }
 
     override fun onStart() {
