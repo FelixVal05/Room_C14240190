@@ -5,6 +5,7 @@ import FelixVal05.room_c14240190.database.NoteRoomDatabase
 import FelixVal05.room_c14240190.databinding.ActivityTambahDataBinding
 import FelixVal05.room_c14240190.helper.DateHelper.getCurrentDate
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -40,6 +41,40 @@ class TambahData : AppCompatActivity() {
                         deskripsi = binding.etDeskripsi.text.toString(),
                         tanggal
                     )
+                )
+                withContext(Dispatchers.Main){
+                    finish()
+                }
+            }
+        }
+
+        var iID : Int = 0
+        var iAddEdit : Int = 0
+        iID = intent.getIntExtra("noteId",0)
+        iAddEdit = intent.getIntExtra("addEdit",0)
+        if (iAddEdit==0){
+            binding.btnTambah.visibility = View.VISIBLE
+            binding.btnUpdate.visibility = View.GONE
+            binding.etJudul.isEnabled = true
+        }
+        else {
+            binding.btnTambah.visibility = View.GONE
+            binding.btnUpdate.visibility = View.VISIBLE
+            binding.etJudul.isEnabled = false
+
+            CoroutineScope(Dispatchers.IO).async {
+                val noteItem = DB.noteDao().getNote(iID)
+                binding.etJudul.setText(noteItem.judul)
+                binding.etDeskripsi.setText(noteItem.deskripsi)
+            }
+        }
+
+        binding.btnUpdate.setOnClickListener {
+            CoroutineScope(Dispatchers.IO).async {
+                DB.noteDao().update(
+                    iID,
+                    binding.etJudul.text.toString(),
+                    binding.etDeskripsi.text.toString()
                 )
                 withContext(Dispatchers.Main){
                     finish()
