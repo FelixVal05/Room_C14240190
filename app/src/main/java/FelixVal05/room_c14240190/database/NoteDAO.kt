@@ -1,10 +1,12 @@
 package FelixVal05.room_c14240190.database
 
+import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 
+@Dao
 interface NoteDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun insert(not: Note)

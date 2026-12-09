@@ -1,5 +1,6 @@
 package FelixVal05.room_c14240190
 
+import FelixVal05.room_c14240190.database.Note
 import FelixVal05.room_c14240190.database.NoteRoomDatabase
 import FelixVal05.room_c14240190.databinding.ActivityMainBinding
 import android.content.Intent
@@ -9,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -16,6 +18,9 @@ import kotlinx.coroutines.async
 class MainActivity : AppCompatActivity() {
     private lateinit var DB: NoteRoomDatabase
     private lateinit var binding: ActivityMainBinding
+    private lateinit var adapterN: adapterNote
+    private var arNote : MutableList<Note> = mutableListOf()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -28,10 +33,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         DB = NoteRoomDatabase.getDatabase(this)
+        adapterN = adapterNote(arNote)
 
         binding.fabAdd.setOnClickListener {
             startActivity(Intent(this, TambahData::class.java))
         }
+
+        binding.rvNotes.layoutManager = LinearLayoutManager(this)
+        binding.rvNotes.adapter = adapterN
     }
 
     override fun onStart() {
